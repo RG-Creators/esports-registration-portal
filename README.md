@@ -46,37 +46,39 @@ An enterprise-ready competitive esports tournament platform and squad registrati
 
 ## 🏗️ System Architecture & Workflow Pipeline
 
-```
-+--------------------------------------------------------------------------+
-|                             PUBLIC STOREFRONT                            |
-|  - Dynamic Frosted Glass Header (Real-Time Scroll Progress Indicator)   |
-|  - Cyberpunk Amber/Gold Custom Scrollbar Engine                          |
-|  - Interactive Rules, Tournament Intel & Prize Breakdown                 |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                       SQUAD REGISTRATION ENGINE                          |
-|  - Two-Step Team Profile Creation (Captains, Phone, Email, Roster)       |
-|  - Cryptographic Team Logo Validation & Storage (`proc/uploads/logos`)   |
-|  - Referral Code Association & Reward Pre-Allocation                     |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                   AUTOMATED REFERRAL & WALLET LEDGER                     |
-|  - User Referral Code Dispatch & Attribution Tracking                    |
-|  - Anti-Fraud Verification Engine (60-Minute Credit Settlement)          |
-|  - Direct Dynamic Balance Querying (`referrals` table)                   |
-+--------------------------------------------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|                     ADMINISTRATIVE OPERATIONS SUITE                      |
-|  - CSRF Token Validation & IP-Based Brute Force Lockout Guard            |
-|  - Real-Time Team Approval & Bracket Allocation Engine                   |
-|  - System Audit Telemetry (`admin_logs`, `information`, `tournaments`)   |
-+--------------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph SF["PUBLIC STOREFRONT & USER INTERFACE"]
+        direction TB
+        S1["Dynamic Frosted Glass Header with Real-Time Scroll Telemetry"]
+        S2["Cyberpunk Amber/Gold Custom Scrollbar Engine"]
+        S3["Interactive Tournament Intel, Rules & Prize Pool Breakdown"]
+    end
+
+    subgraph REG["SQUAD REGISTRATION ENGINE"]
+        direction TB
+        R1["Two-Step Team Profile Creation (Captains, Phone, Email, Roster)"]
+        R2["Cryptographic Team Logo Validation & Storage"]
+        R3["Referral Code Association & Reward Pre-Allocation"]
+    end
+
+    subgraph REF["AUTOMATED REFERRAL & WALLET LEDGER"]
+        direction TB
+        W1["User Referral Code Dispatch & Attribution Tracking"]
+        W2["Anti-Fraud Verification Engine (60-Minute Credit Settlement)"]
+        W3["Direct Dynamic Balance Querying (`referrals` table)"]
+    end
+
+    subgraph ADM["ADMINISTRATIVE OPERATIONS SUITE"]
+        direction TB
+        A1["CSRF Token Validation & IP-Based Brute Force Lockout Guard"]
+        A2["Real-Time Team Approval & Bracket Allocation Engine"]
+        A3["System Audit Telemetry & Activity Logs"]
+    end
+
+    SF -->|Registration Request| REG
+    REG -->|Attribution Binding| REF
+    REF -->|Moderation & Approval| ADM
 ```
 
 ---
