@@ -1,4 +1,4 @@
-# 🎮 SH Esports — Tournament Operations & Squad Registration Engine
+# 🎮 Esports Registration Portal — Tournament Operations & Squad Engine
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777bb4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
@@ -112,8 +112,8 @@ flowchart TD
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/RG-Creators/sh-esports-tournament-platform.git
-   cd sh-esports-tournament-platform
+   git clone https://github.com/RG-Creators/esports-registration-portal.git
+   cd esports-registration-portal
    ```
 
 2. **Database Configuration**:
